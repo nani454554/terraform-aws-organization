@@ -1,0 +1,16 @@
+resource "aws_organizations_organization" "org" {
+
+  feature_set = var.feature_set
+
+  aws_service_access_principals = [
+    "cloudtrail.amazonaws.com",
+    "config.amazonaws.com",
+    "sso.amazonaws.com"
+  ]
+
+  enabled_policy_types = [
+    "SERVICE_CONTROL_POLICY"
+  ]
+}
+
+
